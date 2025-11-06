@@ -57,13 +57,13 @@ def remove_reasoning_from_output(text: str) -> str:
     """
     # 移除常见的推理标识
     patterns = [
-        r'(?:reasoning|推理|思考|分析)[:：]\s*.*?(?=\{|\[)',  # 移除推理部分
-        r'(?:explanation|解释|说明)[:：]\s*.*?(?=\{|\[)',   # 移除解释部分
-        r'^.*?(?=\{|\[)',  # 移除JSON前的所有文本
+        (r'(?:reasoning|推理|思考|分析)[:：]\s*.*?(?=\{|\[)',''),  # 移除推理部分
+        (r'(?:explanation|解释|说明)[:：]\s*.*?(?=\{|\[)',''),   # 移除解释部分
+        (r'^.*?(\{|\[)',r'\1')  # 移除JSON前的所有文本但保留第一个 [ 或 {
     ]
     
-    for pattern in patterns:
-        text = re.sub(pattern, '', text, flags=re.IGNORECASE | re.DOTALL)
+    for pattern, repl in patterns:
+        text = re.sub(pattern, repl, text, flags=re.IGNORECASE | re.DOTALL)
     
     return text.strip()
 
